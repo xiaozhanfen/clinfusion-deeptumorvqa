@@ -1,0 +1,46 @@
+{
+  "benchmark": "DeepTumorVQA v2 10K",
+  "metric": "multiple_choice_accuracy_percent",
+  "question_counts": {
+    "overall": 10000,
+    "recognition": 2023,
+    "measurement": 2023,
+    "visual_reasoning": 4049,
+    "medical_reasoning": 1905
+  },
+  "settings": [
+    {
+      "name": "clinfusion_8b_zero_shot",
+      "scores": {
+        "overall": 39.26,
+        "recognition": 60.26,
+        "measurement": 26.4,
+        "visual_reasoning": 36.87,
+        "medical_reasoning": 35.69
+      }
+    },
+    {
+      "name": "clinfusion_8b_lora_sft_30k",
+      "train_cases": 1669,
+      "scores": {
+        "overall": 67.71,
+        "recognition": 72.02,
+        "measurement": 68.37,
+        "visual_reasoning": 66.61,
+        "medical_reasoning": 64.77
+      }
+    },
+    {
+      "name": "clinfusion_8b_lora_sft_422k",
+      "train_questions": 422904,
+      "train_cases": 8266,
+      "scores": {
+        "overall": 70.16,
+        "recognition": 76.12,
+        "measurement": 72.66,
+        "visual_reasoning": 66.53,
+        "medical_reasoning": 68.87
+      }
+    }
+  ]
+}

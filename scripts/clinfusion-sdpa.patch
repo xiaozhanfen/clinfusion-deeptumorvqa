@@ -1,0 +1,16 @@
+diff --git a/custom_model/medevalkit_adapter_qwen3_vl.py b/custom_model/medevalkit_adapter_qwen3_vl.py
+index 343f140..b77e904 100644
+--- a/custom_model/medevalkit_adapter_qwen3_vl.py
++++ b/custom_model/medevalkit_adapter_qwen3_vl.py
+@@ -294,7 +294,10 @@ class MedEvalKitAdapter:
+             torch_dtype="auto",
+             device_map={"": self.device},
+             low_cpu_mem_usage=True,
+-            attn_implementation="flash_attention_2"
++            # Use PyTorch SDPA in environments without a compatible
++            # FlashAttention 2 installation. This matches the benchmark
++            # runs documented in the repository.
++            attn_implementation="sdpa"
+         )
+ 
+         config_values = get_config_values(
